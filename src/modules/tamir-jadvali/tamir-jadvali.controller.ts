@@ -29,8 +29,8 @@ export class TamirJadvaliController {
   @ApiResponse({ status: 201, description: 'Tamir jadvali yaratildi' })
   @ApiResponse({ status: 404, description: 'Vagon yoki tamir turi topilmadi' })
   create(@Body() createTamirJadvaliDto: CreateTamirJadvaliDto, @CurrentUser() user: User) {
-    createTamirJadvaliDto.userId = user.id;
-    return this.tamirJadvaliService.create(createTamirJadvaliDto);
+    // createTamirJadvaliDto.userId = user.id;
+    return this.tamirJadvaliService.create({...createTamirJadvaliDto, userId: user.id});
   }
 
   @Get()

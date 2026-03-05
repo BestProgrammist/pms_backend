@@ -7,7 +7,7 @@ import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './users/users.module';
 import { RolesService } from './modules/roles/roles.service';
 import { RolesController } from './modules/roles/roles.controller';
-import { RolesModule } from './modules/roles/roles.module';
+// import { RolesModule } from './modules/roles/roles.module';
 import { VagonTurlariService } from './modules/vagon-turlari/vagon-turlari.service';
 import { VagonTurlariModule } from './modules/vagon-turlari/vagon-turlari.module';
 import { TamirTurlariService } from './modules/tamir-turlari/tamir-turlari.service';
@@ -62,7 +62,7 @@ import { TamirJadvaliModule } from './modules/tamir-jadvali/tamir-jadvali.module
     // Modules
     AuthModule,
     UsersModule,
-    RolesModule,
+    // RolesModule,
     VagonTurlariModule,
     TamirTurlariModule,
     VagonlarModule,
@@ -70,7 +70,7 @@ import { TamirJadvaliModule } from './modules/tamir-jadvali/tamir-jadvali.module
     TashkilotlarModule,
     TamirJadvaliModule,
   ],
-  providers: [RolesService, VagonTurlariService, TamirTurlariService, VagonlarService, VagonTamirMuddatlariService, TashkilotlarService, TamirJadvaliService],
-  controllers: [RolesController, VagonlarController, TamirTurlariController, VagonlarController, VagonTamirMuddatlariController, TashkilotlarController, TamirJadvaliController],
+  providers: [VagonTurlariService, TamirTurlariService, VagonlarService, VagonTamirMuddatlariService, TashkilotlarService, TamirJadvaliService],
+  controllers: [VagonlarController, TamirTurlariController, VagonlarController, VagonTamirMuddatlariController, TashkilotlarController, TamirJadvaliController],
 })
 export class AppModule {}

@@ -1,7 +1,7 @@
 // src/vagon-turlari/entities/vagon-turi.entity.ts
 import { VagonTamirMuddati } from 'src/modules/vagon-tamir-muddatlari/entities/vagon-tamir-muddati.entity';
 import { Vagon } from 'src/modules/vagonlar/entities/vagon.entity';
-import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, OneToMany } from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, OneToMany, JoinColumn } from 'typeorm';
 
 @Entity('vagon_turlari')
 export class VagonTuri {

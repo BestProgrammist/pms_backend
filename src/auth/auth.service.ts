@@ -4,6 +4,7 @@ import {
   UnauthorizedException, 
   BadRequestException,
   ConflictException,
+  NotFoundException,
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { InjectRepository } from '@nestjs/typeorm';
@@ -177,7 +178,7 @@ console.log(user);
     user.passwordResetToken = resetToken;
     user.passwordResetExpires = resetExpires;
     await this.userRepository.save(user);
-
+ 
     // TODO: Send email with reset link
     // await this.mailService.sendPasswordResetEmail(user.email, resetToken);
   }
@@ -214,6 +215,21 @@ console.log(user);
     user.status = UserStatus.PENDING; // Still pending until admin approves
     await this.userRepository.save(user);
   }
+
+  // Yangi: User ni ID bo'yicha topish
+  async findById(id: string): Promise<User> {
+    const user = await this.userRepository.findOne({ 
+      where: { id },
+      select: ['id', 'firstName', 'lastName', 'email', 'role', 'jshshir'] // password ni qaytarmaymiz
+    });
+    
+    if (!user) {
+      throw new NotFoundException('User not found');
+    }
+    
+    return user;
+  }
+ 
 
   private async generateTokens(user: User): Promise<{ accessToken: string; refreshToken: string }> {
     const payload: TokenPayload = {

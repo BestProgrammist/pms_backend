@@ -17,6 +17,7 @@ import { Public } from './decorators/public.decorator';
 import { CurrentUser } from './decorators/current-user.decorator';
 import { User } from '../users/entities/user.entity';
 import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
+import { JwtAuthGuard } from './guards/jwt-auth.guard';
 
 @ApiTags('auth')
 @Controller('auth')
@@ -73,6 +74,27 @@ export class AuthController {
   async resetPassword(@Body() resetPasswordDto: ResetPasswordDto): Promise<void> {
     await this.authService.resetPassword(resetPasswordDto);
   }
+
+  
+  // Yangi: Verify token endpointi
+  @UseGuards(JwtAuthGuard)
+  @Get('verify')
+  async verifyToken(@Req() req) {
+    // Token valid bo'lsa, user ma'lumotlarini qaytarish
+    const user = await this.authService.findById(req.user.id);
+    return {
+      valid: true,
+      user: {
+        id: user.id,
+        firstName: user.firstName,
+        lastName: user.lastName,
+        email: user.email,
+        jshshir: user.email,
+        role: user.role,
+      },
+    };
+  }
+
 
   @Public()
   @Get('verify-email/:token')

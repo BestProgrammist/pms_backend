@@ -36,6 +36,7 @@ export class VagonTurlariService {
 
     const [items, total] = await this.vagonTuriRepository.findAndCount({
       where,
+      relations: ['vagonlar'],
       skip: (page - 1) * limit,
       take: limit,
       order: { yaratilganVaqt: 'DESC' },

@@ -8,7 +8,7 @@ import {
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository, Between, LessThan, MoreThan, Like, Not } from 'typeorm';
 import { TamirJadval, TamirHolati } from './entities/tamir-jadvali.entity';
-import { CreateTamirJadvaliDto } from './dto/create-tamir-jadvali.dto';
+import { CreateTamirJadvaliDto, CreateTamirJadvaliwithUserDto } from './dto/create-tamir-jadvali.dto';
 import { UpdateTamirJadvaliDto } from './dto/update-tamir-jadvali.dto';
 import { Vagon } from '../vagonlar/entities/vagon.entity';
 import { TamirTuri } from '../tamir-turlari/entities/tamir-turi.entity';
@@ -34,7 +34,9 @@ export class TamirJadvaliService {
     private tashkilotRepository: Repository<Tashkilot>,
   ) {}
 
-  async create(createTamirJadvaliDto: CreateTamirJadvaliDto): Promise<TamirJadval> {
+  async create(createTamirJadvaliDto: CreateTamirJadvaliwithUserDto): Promise<TamirJadval> {
+    console.log(createTamirJadvaliDto);
+    
     // Check if vagon exists
     const vagon = await this.vagonRepository.findOne({ 
       where: { id: createTamirJadvaliDto.vagonId } 

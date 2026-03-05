@@ -5,8 +5,6 @@ import {
   Column, 
   CreateDateColumn, 
   UpdateDateColumn,
-  JoinColumn,
-  OneToOne
 } from 'typeorm';
 import { Exclude } from 'class-transformer';
 

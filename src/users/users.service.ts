@@ -43,9 +43,12 @@ export class UsersService {
       throw new ConflictException('Bunday telefon raqam allaqachon mavjud');
     }
 
+    const hashedPassword = await bcrypt.hash(createUserDto.password, 10);
+
     // Create new user
     const user = this.userRepository.create({
       ...createUserDto,
+      password: hashedPassword,
       status: createUserDto.status || UserStatus.ACTIVE,
       isEmailVerified: true, // Admin creates, so email is verified
     });
