@@ -241,7 +241,7 @@ console.log(user);
 
     const [accessToken, refreshToken] = await Promise.all([
       this.jwtService.signAsync(payload, {
-        expiresIn: '15m', // Access token expires in 15 minutes
+        expiresIn: '45m', // Access token expires in 15 minutes
         secret: this.configService.get('JWT_SECRET'),
       }),
       this.jwtService.signAsync(payload, {

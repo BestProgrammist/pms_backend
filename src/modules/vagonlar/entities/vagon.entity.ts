@@ -24,7 +24,7 @@ export class Vagon {
   @Column({ type: 'date', name: 'ishlab_chigarilgan_sana' })
   ishlabChigarilganSana: Date;
 
-  @Column({ type: 'int', name: 'bosib_otgan_km', default: 0 })
+  @Column({ type: 'int', name: 'bosib_otgan_km', nullable: true })
   bosibOtganKm: number;
 
   @Column({ 

@@ -43,7 +43,7 @@ async function bootstrap() {
   SwaggerModule.setup('api/docs', app, document);
 
   // Start server
-  const port = configService.get('PORT') || 3000;
+  const port = configService.get('PORT') || 8080;
   await app.listen(port);
   
   console.log(`🚀 Server is running on: http://localhost:${port}/api`);

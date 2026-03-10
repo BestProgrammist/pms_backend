@@ -1,5 +1,5 @@
 // src/vagon-turlari/dto/create-vagon-turi.dto.ts
-import { IsString, IsOptional, MinLength } from 'class-validator';
+import { IsString, IsOptional, MinLength, IsEnum } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 export class CreateVagonTuriDto {
@@ -17,4 +17,5 @@ export class CreateVagonTuriDto {
   @IsOptional()
   @IsString()
   tavsifi?: string;
+
 }

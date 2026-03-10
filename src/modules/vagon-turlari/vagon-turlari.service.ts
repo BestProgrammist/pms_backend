@@ -48,7 +48,11 @@ export class VagonTurlariService {
   async findOne(id: number): Promise<VagonTuri> {
     const item = await this.vagonTuriRepository.findOne({ 
       where: { id },
-      relations: ['vagonlar', 'tamirMuddatlari']
+      relations: [
+        'vagonlar',
+        'tamirMuddatlari',
+        'tamirMuddatlari.tamirTuri' 
+      ]
     });
     
     if (!item) {

@@ -1,6 +1,7 @@
 // src/vagon-tamir-muddatlari/dto/create-vagon-tamir-muddati.dto.ts
-import { IsNumber, IsString, IsOptional, Min } from 'class-validator';
+import { IsNumber, IsString, IsOptional, Min, IsEnum } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { IstamirType } from '../entities/vagon-tamir-muddati.entity';
 
 export class CreateVagonTamirMuddatiDto {
   @ApiProperty({ description: 'Vagon turi ID', example: 1 })
@@ -13,16 +14,23 @@ export class CreateVagonTamirMuddatiDto {
 
   @ApiProperty({ description: 'Muddat (oy)', example: 12 })
   @IsNumber()
-  @Min(1)
-  muddatOy: number;
+  muddatOy?: number;
 
   @ApiProperty({ description: 'Maksimal km', example: 50000 })
   @IsNumber()
-  @Min(0)
-  maksimalKm: number;
+  maksimalKm?: number;
 
   @ApiPropertyOptional({ description: 'Izoh', example: 'Har yili majburiy tekshiruv' })
   @IsOptional()
   @IsString()
   izoh?: string;
+
+  @ApiProperty({ 
+      description: 'Ta\'mitga kirish turi', 
+      example: IstamirType.VAQT, 
+      enum: IstamirType 
+    })
+  @IsEnum(IstamirType)
+  tamirType: IstamirType;
+  
 }

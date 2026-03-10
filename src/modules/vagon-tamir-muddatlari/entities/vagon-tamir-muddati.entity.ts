@@ -5,6 +5,13 @@ import { TamirTuri } from '../../tamir-turlari/entities/tamir-turi.entity';
 import { TamirJadval } from 'src/modules/tamir-jadvali/entities/tamir-jadvali.entity';
 // import { TamirJadval } from '../../tamir-jadvali/entities/tamir-jadvali.entity';
 
+
+export enum IstamirType {
+  MASOFA = 'masofa',
+  VAQT = 'vaqt',
+  IKKALASI = 'ikkalsi'
+}
+
 @Entity('vagon_tamir_muddatlari')
 export class VagonTamirMuddati {
   @PrimaryGeneratedColumn()
@@ -16,11 +23,18 @@ export class VagonTamirMuddati {
   @Column({ name: 'tamir_turi_id' })
   tamirTuriId: number;
 
-  @Column({ type: 'int', name: 'muddat_oy' })
+  @Column({ type: 'int', name: 'muddat_oy', nullable: true })
   muddatOy: number;
 
-  @Column({ type: 'int', name: 'maksimal_km' })
+  @Column({ type: 'int', name: 'maksimal_km', nullable: true })
   maksimalKm: number;
+
+  @Column({
+      type: 'enum',
+      enum: IstamirType,
+      default: IstamirType.VAQT,
+    })
+  tamirType: IstamirType;
 
   @Column({ type: 'text', nullable: true })
   izoh: string;

@@ -35,8 +35,6 @@ export class TamirJadvaliService {
   ) {}
 
   async create(createTamirJadvaliDto: CreateTamirJadvaliwithUserDto): Promise<TamirJadval> {
-    console.log(createTamirJadvaliDto);
-    
     // Check if vagon exists
     const vagon = await this.vagonRepository.findOne({ 
       where: { id: createTamirJadvaliDto.vagonId } 
@@ -253,7 +251,7 @@ export class TamirJadvaliService {
     if (updateTamirJadvaliDto.amalgaOshirilganSana) {
       updateTamirJadvaliDto.amalgaOshirilganSana = new Date(updateTamirJadvaliDto.amalgaOshirilganSana);
     }
-
+    // await this.vagonRepository.update({id: updateTamirJadvaliDto.vagonId})
     await this.tamirJadvalRepository.update(id, updateTamirJadvaliDto);
     return this.findOne(id);
   }

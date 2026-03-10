@@ -84,7 +84,7 @@ export class VagonlarService {
 
     const [items, total] = await this.vagonRepository.findAndCount({
       where,
-      relations: ['vagonTuri', 'tamirJadvallari'],
+      relations: ['vagonTuri', 'tamirJadvallari', 'vagonTuri.tamirMuddatlari'],
       skip: (page - 1) * limit,
       take: limit,
       order: { yaratilganVaqt: 'DESC' },
